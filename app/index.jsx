@@ -1,5 +1,7 @@
 import { StyleSheet, Text, View, Image } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Link } from "expo-router";
+
 import Logo from '../assets/img/logo_light.png'
 
 const Home = () => {
@@ -13,6 +15,12 @@ const Home = () => {
             {/* <View style = {styles.card}>
                 <Text>Hello, this is a card.</Text>
             </View> */}
+
+            <View style = {{ flexDirection: 'row', gap: 10 }}>
+                <Link href="/about" style = {styles.link}>About Page</Link>
+                <Link href="/contact" style = {[styles.link, {backgroundColor: 'blue'}]}>Contact Page</Link>
+            </View>
+            
         </SafeAreaView>
     )
 }
@@ -37,5 +45,11 @@ const styles = StyleSheet.create({
     // },
     img: {
         marginVertical: 20,
+    },
+    link: {
+        padding: 10,
+        backgroundColor: 'purple',
+        color: 'white',
+        borderRadius: 5,
     }
 })
