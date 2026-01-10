@@ -21,9 +21,9 @@ const Home = () => {
             <ThemedText >Reading List App</ThemedText>
             <Spacer height = {20}/>
 
-            <View style = {{ flexDirection: 'row', gap: 10 }}>
-                <Link href="/about" style = {styles.link}>About Page</Link>
-                <Link href="/contact" style = {[styles.link, {backgroundColor: 'blue'}]}>Contact Page</Link>
+            <View style = {{ flexDirection: 'column', gap: 10 }}>
+                <Link href="/login" style = {styles.link}>Login</Link>
+                <Link href="/register" style = {[styles.link, {backgroundColor: 'blue'}]}>Register</Link>
             </View>
             
         </ThemedView>
@@ -50,5 +50,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'purple',
         color: 'white',
         borderRadius: 5,
+        textAlign: 'center',
+        fontWeight: 'bold',
     }
 })
