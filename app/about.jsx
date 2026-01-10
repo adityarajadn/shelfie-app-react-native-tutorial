@@ -1,12 +1,16 @@
-import { StyleSheet, Text, View, Image } from "react-native";
+import { StyleSheet, Text, View, Image, useColorScheme } from "react-native";
 import { Link } from "expo-router";
+import { Colors } from '../constants/Colors';
 
 const About = () => {
-    return (
-        <View style = {styles.container}>
-            <Text style = {styles.title}>About Page</Text>
+    const colorScheme = useColorScheme();
+    const theme = Colors[colorScheme] ?? Colors.light;
 
-            <Link href="/" style = {styles.link}>Go Back Home</Link>
+    return (
+        <View style = {[styles.container, { backgroundColor: theme.background }]}>
+            <Text style = {[styles.title, { color: theme.text}]}>About Page</Text>
+
+            <Link href="/" style = {[styles.link, { backgroundColor: Colors.primary}]}>Go Back Home</Link>
         </View>
     )
 }
