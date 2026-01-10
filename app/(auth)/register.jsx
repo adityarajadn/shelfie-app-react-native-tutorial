@@ -6,7 +6,7 @@ import ThemedText from '../../components/ThemedText'
 import Spacer from '../../components/Spacer'
 import ThemedButton from '../../components/ThemedButton'
 
-const register = () => {
+const Register = () => {
 
     const handleSubmit = () => {
         console.log("Register pressed")
@@ -36,7 +36,7 @@ const register = () => {
   )
 }
 
-export default register
+export default Register
 
 const styles = StyleSheet.create({
     container: {

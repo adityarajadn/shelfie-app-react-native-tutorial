@@ -25,6 +25,8 @@ const Home = () => {
                 <Link href="/login" style = {styles.link}>Login</Link>
                 <Link href="/register" style = {[styles.link, {backgroundColor: 'blue'}]}>Register</Link>
             </View>
+
+            <Link href="/profile" style = {[styles.link, {backgroundColor: 'blue'}]}>Profile Page</Link>
             
         </ThemedView>
     )
