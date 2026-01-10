@@ -1,27 +1,32 @@
 import { StyleSheet, Text, View, Image } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Link } from "expo-router";
 
 import Logo from '../assets/img/logo_light.png'
+import ThemedView from '../components/ThemedView'
+import ThemedLogo from "../components/ThemedLogo";
+import Spacer from "../components/Spacer";
+import ThemedText from "../components/ThemedText";
 
 const Home = () => {
     return (
-        <SafeAreaView style = {styles.container}>
-            <Image source = {Logo} style = {styles.img}/>
+        <ThemedView style = {styles.container}>
+            {/*Logo sesuai Tema */}
+            <ThemedLogo/>
 
-            <Text style = {[styles.title, { color: 'purple' }]}>The Number 1</Text> 
-            <Text style = {{ marginTop: 10, marginBottom: 30 }}>Reading List App</Text>
+            <ThemedText style = {styles.title} title = {true}>
+                The Number 1
+            </ThemedText>
 
-            {/* <View style = {styles.card}>
-                <Text>Hello, this is a card.</Text>
-            </View> */}
+            <Spacer height = {20}/>
+            <ThemedText >Reading List App</ThemedText>
+            <Spacer height = {20}/>
 
             <View style = {{ flexDirection: 'row', gap: 10 }}>
                 <Link href="/about" style = {styles.link}>About Page</Link>
                 <Link href="/contact" style = {[styles.link, {backgroundColor: 'blue'}]}>Contact Page</Link>
             </View>
             
-        </SafeAreaView>
+        </ThemedView>
     )
 }
 
@@ -37,12 +42,6 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         fontSize: 18,
     },
-    // card: {
-    //     backgroundColor: '#eee',
-    //     padding: 20,
-    //     borderRadius: 10,
-    //     shadowColor: '#000',
-    // },
     img: {
         marginVertical: 20,
     },
