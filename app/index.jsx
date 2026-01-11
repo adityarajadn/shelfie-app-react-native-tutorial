@@ -21,11 +21,11 @@ const Home = () => {
             <ThemedText >Reading List App</ThemedText>
             <Spacer height = {20}/>
 
-            <View style = {{ flexDirection: 'column', gap: 10 }}>
-                <Link href="/login" style = {styles.link}>Login</Link>
-                <Link href="/register" style = {[styles.link, {backgroundColor: 'blue'}]}>Register</Link>
-            </View>
-
+            <Spacer/>
+            <Link href="/login" style = {styles.link}>Login</Link>
+            <Spacer/>
+            <Link href="/register" style = {[styles.link, {backgroundColor: 'blue'}]}>Register</Link>
+            <Spacer/>
             <Link href="/profile" style = {[styles.link, {backgroundColor: 'blue'}]}>Profile Page</Link>
             
         </ThemedView>
