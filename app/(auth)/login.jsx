@@ -1,39 +1,63 @@
-import { StyleSheet, Pressable, Text } from 'react-native'
+import { StyleSheet, Keyboard, Text, TouchableWithoutFeedback } from 'react-native'
 import  { Link } from 'expo-router'
 import { Colors } from '../../constants/Colors'
+import { useState } from 'react'
 
 import ThemedView from '../../components/ThemedView'
 import ThemedText from '../../components/ThemedText'
 import Spacer from '../../components/Spacer'
 import ThemedButton from '../../components/ThemedButton'
+import ThemedTextInput from '../../components/ThemedTextInput'
 
 const Login = () => {
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
 
     const handleSubmit = () => {
-        console.log("Login pressed")
+        console.log("Login pressed", email, password)
     }
 
   return (
-    <ThemedView style = {styles.container}>
-        <Spacer/>
-        <ThemedText title = {true} style = {styles.title}>
-            Login to Your Account
-        </ThemedText>
-
-        <Spacer/>
-        <ThemedButton onPress={handleSubmit}>
-            <Text style = {{color: '#f2f2f2'}}>
-                Login
-            </Text>
-        </ThemedButton>
-
-        <Spacer height = {100}/>
-        <Link href = "/register" style = {styles.link}>
-            <ThemedText>
-                Register instead
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <ThemedView style = {styles.container}>
+            <Spacer/>
+            <ThemedText title = {true} style = {styles.title}>
+                Login to Your Account
             </ThemedText>
-        </Link>
-    </ThemedView>
+
+            <Spacer/>
+            <ThemedTextInput 
+                style = {{width: '80%', marginBottom: 20}}
+                placeholder = "Email"
+                onChangeText = {setEmail}
+                value = {email}
+            />
+
+            <Spacer height={5}/>
+            <ThemedTextInput 
+                style = {{width: '80%', marginBottom: 20}}
+                placeholder = "Password"
+                onChangeText = {setPassword}
+                value = {password}
+                secureTextEntry = {true}
+            />
+
+            <Spacer height={10}/>
+            <ThemedButton onPress={handleSubmit}>
+                <Text style = {{color: '#f2f2f2'}}>
+                    Login
+                </Text>
+            </ThemedButton>
+
+            <Spacer height = {100}/>
+            <Link href = "/register" style = {styles.link}>
+                <ThemedText>
+                    Register instead
+                </ThemedText>
+            </Link>
+        </ThemedView>
+    </TouchableWithoutFeedback>
+    
   )
 }
 
@@ -58,8 +82,6 @@ const styles = StyleSheet.create({
         opacity: 0.8,
     }, link: {
         padding: 10,
-        backgroundColor: 'purple',
-        color: 'white',
-        borderRadius: 5,
+        textDecorationLine: 'underline',
     }
 })
